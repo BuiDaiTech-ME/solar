@@ -1,100 +1,213 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Điện Công Nghiệp - Điện Mặt Trời | Bùi Hữu Đại</title>
-  <style>
-    body {font-family: Arial; margin:0; line-height:1.6;}
-    header {background:#0a3d62; color:white; padding:20px; text-align:center;}
-    nav {background:#3c6382; padding:10px; text-align:center;}
-    nav a {color:white; margin:0 15px; text-decoration:none;}
-    section {padding:20px;}
-    .services {display:flex; flex-wrap:wrap; gap:20px;}
-    .card {flex:1 1 250px; border:1px solid #ddd; padding:15px; border-radius:8px;}
-    footer {background:#0a3d62; color:white; text-align:center; padding:10px;}
-    .btn {display:inline-block; background:#e58e26; color:white; padding:10px 15px; text-decoration:none; border-radius:5px; margin-right:10px;}
-    .gallery {display:flex; flex-wrap:wrap; gap:15px;}
-    .gallery img {width:100%; max-width:300px; border-radius:8px;}
-    input, button {padding:10px; margin:5px 0; width:100%; max-width:300px;}
-    .result {font-weight:bold; color:#0a3d62;}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bùi Hữu Đại Solar PRO+</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+body{font-family:Segoe UI;max-width:900px;margin:auto;padding:15px;background:#f4f7f9}
+.card{background:#fff;padding:20px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+h2{text-align:center;color:#0a67c1}
+.name{text-align:center;color:#18a957;font-weight:bold}
+.badge{background:#18a957;color:#fff;padding:5px 10px;border-radius:8px;text-align:center;margin:10px 0}
+input,select{width:100%;padding:10px;margin-top:5px;border-radius:8px;border:1px solid #ccc}
+
+.res{margin-top:20px;border:2px solid #18a957;border-radius:10px}
+.row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
+.row b{color:#d32f2f}
+
+.btn{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:8px;color:#fff;text-decoration:none;font-weight:bold}
+.call{background:#18a957}
+.zalo{background:#0068ff}
+.pdf{background:#ff9800}
+
+.highlight{background:#fff3cd;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold}
+.hidden{display:none}
+</style>
 </head>
+
 <body>
 
-<header>
-  <h1>BÙI HỮU ĐẠI</h1>
-  <p>30 năm kinh nghiệm điện công nghiệp & điện mặt trời</p>
-</header>
+<div class="card" id="pdfArea">
 
-<nav>
-  <a href="#about">Giới thiệu</a>
-  <a href="#services">Dịch vụ</a>
-  <a href="#projects">Công trình</a>
-  <a href="#calculator">Tính hệ</a>
-  <a href="#contact">Liên hệ</a>
-</nav>
+<h2>⚡ BÁO GIÁ ĐIỆN MẶT TRỜI 2026</h2>
+<div class="name">BÙI HỮU ĐẠI – 30 năm kinh nghiệm điện</div>
+<div class="badge">✔ Cam kết hoàn vốn – ✔ Bảo hành 5-10 năm</div>
 
-<section id="about">
-  <h2>Giới thiệu</h2>
-  <p>Tôi có hơn 30 năm kinh nghiệm trong lĩnh vực điện công nghiệp, trạm biến áp và điện mặt trời.</p>
-</section>
+<label>Loại khách hàng</label>
+<select id="type" onchange="toggleMode()">
+<option value="res">Hộ gia đình</option>
+<option value="biz">Kinh doanh</option>
+</select>
 
-<section id="services">
-  <h2>Dịch vụ</h2>
-  <div class="services">
-    <div class="card"><h3>Điện công nghiệp</h3><p>Thi công hệ thống điện nhà xưởng, tủ điện, ATS.</p></div>
-    <div class="card"><h3>Điện mặt trời</h3><p>Tư vấn, lắp đặt hệ thống hòa lưới, Hybrid có lưu trữ.</p></div>
-    <div class="card"><h3>Bảo trì sửa chữa</h3><p>Kiểm tra, sửa chữa inverter, tủ điện.</p></div>
-  </div>
-</section>
+<div id="resBlock">
+<label>kWh/tháng</label>
+<input id="kwh" value="1000" oninput="calc()">
+</div>
 
-<section id="projects">
-  <h2>Công trình đã làm</h2>
-  <div class="gallery">
-    <img src="https://via.placeholder.com/300x200">
-    <img src="https://via.placeholder.com/300x200">
-    <img src="https://via.placeholder.com/300x200">
-  </div>
-</section>
+<div id="bizBlock" class="hidden">
+<label>Cao điểm</label>
+<input id="peak" value="300" oninput="calc()">
+<label>Bình thường</label>
+<input id="normal" value="400" oninput="calc()">
+<label>Thấp điểm</label>
+<input id="off" value="300" oninput="calc()">
+</div>
 
-<section id="calculator">
-  <h2>Tính hệ điện mặt trời (ước tính nhanh)</h2>
-  <p>Nhập tiền điện hàng tháng (VNĐ):</p>
-  <input type="number" id="bill" placeholder="Ví dụ: 3000000">
-  <button onclick="calculate()">Tính toán</button>
-  <p class="result" id="output"></p>
-</section>
+<label>Chọn inverter</label>
+<select id="inv" onchange="calc()">
+<option value="deye">Deye (Hybrid tốt nhất)</option>
+<option value="growatt">Growatt (Giá tốt)</option>
+<option value="sungrow">Sungrow (Cao cấp)</option>
+</select>
 
-<section id="contact">
-  <h2>Để lại thông tin – Tôi sẽ tư vấn miễn phí</h2>
-  <input type="text" placeholder="Tên của bạn">
-  <input type="tel" placeholder="Số điện thoại">
-  <button>Gửi thông tin</button>
-  <p>Hoặc liên hệ ngay:</p>
-  <p>Điện thoại/Zalo: 0xxxxxxxxx</p>
-  <a class="btn" href="tel:0xxxxxxxxx">📞 Gọi ngay</a>
-  <a class="btn" href="https://zalo.me/0xxxxxxxxx">💬 Chat Zalo</a>
-</section>
+<label>Pin lưu trữ</label>
+<select id="battery" onchange="calc()">
+<option value="0">Không dùng</option>
+<option value="5">5 kWh</option>
+<option value="10">10 kWh</option>
+<option value="15">15 kWh</option>
+<option value="20">20 kWh</option>
+</select>
 
-<footer>
-  <p>© 2026 Bùi Hữu Đại</p>
-</footer>
+<label>Tỷ lệ tự dùng (%)</label>
+<input id="self" value="85" oninput="calc()">
+
+<div class="res">
+<div class="row"><span>Tiền điện:</span><b id="bill"></b></div>
+<div class="row"><span>Sau khi lắp:</span><b id="after"></b></div>
+<div class="row"><span>Tiết kiệm/tháng:</span><b id="save"></b></div>
+<div class="row"><span>Gói đề xuất:</span><b id="package"></b></div>
+<div class="row"><span>Inverter:</span><b id="invOut"></b></div>
+<div class="row"><span>Công suất:</span><b id="kwp"></b></div>
+<div class="row"><span>Đầu tư:</span><b id="cost"></b></div>
+<div class="row"><span>Hoàn vốn:</span><b id="pay"></b></div>
+<div class="row"><span>Lợi nhuận 25 năm:</span><b id="profit"></b></div>
+</div>
+
+<div class="highlight" id="saleText"></div>
+
+<br>
+<div style="text-align:center">
+<img id="qr" width="140">
+</div>
+
+</div>
+
+<a href="tel:0838933638" class="btn call">📞 GỌI NGAY</a>
+<a id="zaloLink" target="_blank" class="btn zalo">💬 CHAT ZALO</a>
+<button onclick="savePDF()" class="btn pdf">📄 Xuất PDF</button>
 
 <script>
-function calculate() {
-  let bill = document.getElementById('bill').value;
-  if (!bill) return;
-  let kwp = (bill / 300000).toFixed(1);
-  let cost = (kwp * 15000000).toLocaleString();
-  let payback = (cost / bill / 12).toFixed(1);
 
-  document.getElementById('output').innerHTML =
-    `Công suất đề xuất: ${kwp} kWp <br>
-     Chi phí dự kiến: ${cost} VNĐ <br>
-     Hoàn vốn: ~${payback} năm`;
+function vnd(x){return Math.round(x).toLocaleString("vi-VN")+" đ";}
+
+function toggleMode(){
+let t=document.getElementById("type").value;
+document.getElementById("resBlock").classList.toggle("hidden",t!=="res");
+document.getElementById("bizBlock").classList.toggle("hidden",t!=="biz");
+calc();
 }
+
+function calc(){
+
+let type=document.getElementById("type").value;
+let bill=0,kwh=0;
+
+if(type==="res"){
+kwh=parseFloat(document.getElementById("kwh").value)||0;
+bill=kwh*2700;
+}else{
+let p=parseFloat(peak.value)||0;
+let n=parseFloat(normal.value)||0;
+let o=parseFloat(off.value)||0;
+kwh=p+n+o;
+bill=(p*3170+n*1860+o*1200)*1.08;
+}
+
+// công suất
+let kwp=kwh/120;
+
+// inverter
+let inv=document.getElementById("inv").value;
+let invName="Deye";
+let price=11000000;
+
+if(inv==="growatt"){invName="Growatt";price=10000000;}
+if(inv==="sungrow"){invName="Sungrow";price=12000000;}
+
+// pin
+let battery=parseFloat(document.getElementById("battery").value);
+let batteryCost=battery*4500000;
+
+// chi phí
+let cost=kwp*price + batteryCost;
+
+// tiết kiệm
+let self=parseFloat(self.value)/100;
+let saveMonth=bill*self;
+let after=bill*(1-self);
+
+// hoàn vốn
+let pay=cost/(saveMonth*12);
+
+// lợi nhuận
+let profit=-cost;
+for(let y=1;y<=25;y++){
+profit+=saveMonth*12*Math.pow(0.9945,y);
+}
+
+// gói
+let pack="Gói tiêu chuẩn";
+if(kwp>10) pack="Gói cao cấp";
+if(kwp<5) pack="Gói tiết kiệm";
+
+// text chốt sale
+let sale=`🔥 Mỗi tháng tiết kiệm ${vnd(saveMonth)} → Hoàn vốn ~${pay.toFixed(1)} năm`;
+
+// QR
+let text=`Tu van ${pack} ${kwp.toFixed(1)}kWp - tiet kiem ${Math.round(saveMonth/1e6)}tr/thang`;
+let zalo="https://zalo.me/0838933638?text="+encodeURIComponent(text);
+
+qr.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(zalo);
+zaloLink.href=zalo;
+
+// output
+billEl().innerText=vnd(bill);
+afterEl().innerText=vnd(after);
+saveEl().innerText=vnd(saveMonth);
+kwpEl().innerText=kwp.toFixed(2)+" kWp";
+costEl().innerText=vnd(cost);
+payEl().innerText=pay.toFixed(1)+" năm";
+profitEl().innerText=vnd(profit);
+packageEl().innerText=pack;
+invOutEl().innerText=invName;
+saleText.innerText=sale;
+
+}
+
+// helper
+function billEl(){return document.getElementById("bill")}
+function afterEl(){return document.getElementById("after")}
+function saveEl(){return document.getElementById("save")}
+function kwpEl(){return document.getElementById("kwp")}
+function costEl(){return document.getElementById("cost")}
+function payEl(){return document.getElementById("pay")}
+function profitEl(){return document.getElementById("profit")}
+function packageEl(){return document.getElementById("package")}
+function invOutEl(){return document.getElementById("invOut")}
+
+function savePDF(){
+html2pdf().from(document.getElementById("pdfArea")).save("bao-gia-pro.pdf");
+}
+
+window.onload=calc;
+
 </script>
 
 </body>
 </html>
+
